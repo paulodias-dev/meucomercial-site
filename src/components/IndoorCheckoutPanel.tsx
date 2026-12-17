@@ -182,6 +182,11 @@ export default function IndoorCheckoutPanel({data,secret,onChanged}:{
      <RefreshCcw size={17} aria-hidden/>Consultar status</button>
    </div>
   </div>}
+  {['paid_verified','payment_disputed'].includes(checkout.status)&&<div className="mt-5 flex justify-end">
+   <button type="button" disabled={busy} onClick={()=>onChanged()}
+    className="min-h-11 rounded-xl border px-5 text-sm inline-flex items-center gap-2">
+    <RefreshCcw size={17} aria-hidden/>Consultar status</button>
+  </div>}
   {pix?.pix.copy_paste&&<div className="border rounded-xl mt-5 p-4">
    <h4 className="font-semibold">PIX copia e cola</h4>
    <p className="mt-3 break-all text-xs font-mono bg-slate-50 p-3 rounded-xl">{pix.pix.copy_paste}</p>

@@ -206,7 +206,7 @@ export default function AcquisitionWizard(){
        </span>
        {agencyLoading&&<span role="status" className="block text-xs mt-2">Consultando agências…</span>}
        {agencyError&&<span role="alert" className="block text-xs mt-2 text-red-700">{agencyError}</span>}
-      </label>
+      </label>}
      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {([['name','Nome completo','text',120],['company','Empresa','text',160],
          ['email','E-mail','email',190],['whatsapp','WhatsApp / telefone','tel',24]] as const).map(([field,label,type,max])=>

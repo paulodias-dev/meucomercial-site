@@ -33,6 +33,14 @@ test('real Chromium E2E: TV preview, lead, radio page, templates and failure rec
   ],{stdio:'ignore'})
   const receipts=[]
   const upstream=createHttpsServer({key:readFileSync(key),cert:readFileSync(cert)},async(req,res)=>{
+    if(req.method==='GET' && req.url==='/api/client/agencies'){
+      res.writeHead(200,{'Content-Type':'application/json'})
+      res.end(JSON.stringify({data:[
+        {slug:'acao-total-aracaju-se',name:'Ação Total — Aracaju/SE'},
+        {slug:'acao-total-anapolis-go',name:'Ação Total — Anápolis/GO'},
+      ]}))
+      return
+    }
     if(req.method==='GET' && req.url?.startsWith('/api/site/indoor/')){
       const plan={data:[{plan_id:21,name:'Indoor Oficial',description:'Plano publicado',
         price:'249.90',currency:'BRL',interval:'monthly',max_devices:4,
@@ -109,6 +117,7 @@ test('real Chromium E2E: TV preview, lead, radio page, templates and failure rec
         await page.locator('#lead-company').fill('Empresa E2E')
         await page.locator('#lead-email').fill('teste@example.org')
         await page.locator('#lead-whatsapp').fill('79999999999')
+        await page.locator('#lead-agency').selectOption('acao-total-aracaju-se')
         await dialog.locator('input[type="checkbox"]').check()
         await dialog.getByRole('button',{name:'Enviar solicitação'}).click()
         await dialog.getByRole('alert').waitFor()
@@ -208,6 +217,7 @@ test('real Chromium E2E: TV preview, lead, radio page, templates and failure rec
         await page.locator('#lead-company').fill('Agência Alfa')
         await page.locator('#lead-email').fill('roberta@example.org')
         await page.locator('#lead-whatsapp').fill('79999999999')
+        await page.locator('#lead-agency').selectOption('acao-total-aracaju-se')
         await dialog.locator('input[type="checkbox"]').check()
         await dialog.getByRole('button',{name:'Enviar solicitação'}).click()
         await page.getByText('Solicitação Recebida!').waitFor()
@@ -247,6 +257,7 @@ test('real Chromium E2E: TV preview, lead, radio page, templates and failure rec
         await page.locator('#lead-company').fill('Empresa')
         await page.locator('#lead-email').fill('teste@example.org')
         await page.locator('#lead-whatsapp').fill('79999999999')
+        await page.locator('#lead-agency').selectOption('acao-total-aracaju-se')
         await dialog.locator('input[type="checkbox"]').check()
         await dialog.getByRole('button',{name:'Enviar solicitação'}).click()
         await dialog.getByRole('alert').waitFor()
@@ -273,6 +284,7 @@ test('real Chromium E2E: TV preview, lead, radio page, templates and failure rec
         await page.locator('#lead-company').fill('Café Central')
         await page.locator('#lead-email').fill('joana@example.org')
         await page.locator('#lead-whatsapp').fill('79999999999')
+        await page.locator('#lead-agency').selectOption('acao-total-aracaju-se')
         await page.getByRole('dialog').locator('input[type="checkbox"]').check()
         await page.getByRole('dialog').getByRole('button',{name:'Enviar solicitação'}).click()
         await page.getByText('Solicitação Recebida!').waitFor()

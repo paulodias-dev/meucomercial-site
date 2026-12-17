@@ -155,10 +155,10 @@ test('jornada pública de aquisição end-to-end: três públicos, catálogo, co
   return page
  }
  async function complete(page,name='Ana Teste'){
-  await page.getByRole('button',{name:'Continuar'}).click()
+  await page.getByRole('button',{name:'Continuar',exact:true}).click()
   if(page.url().includes('kind=establishment'))await page.getByRole('button',{name:/Plano A/}).waitFor()
   if(page.url().includes('kind=advertiser'))await page.getByRole('button',{name:/Oferta Rádio/}).waitFor()
-  await page.getByRole('button',{name:'Continuar'}).click()
+  await page.getByRole('button',{name:'Continuar',exact:true}).click()
   if(!page.url().includes('kind=agency'))
    await page.getByLabel(/Agência responsável pelo atendimento/).selectOption('acao-total-aracaju-se')
   await page.getByLabel('Nome completo').fill(name)
@@ -179,7 +179,7 @@ test('jornada pública de aquisição end-to-end: três públicos, catálogo, co
   await t.test('estabelecimento: plano real, consentimento, UTM e confirmação da API',async()=>{
    const page=await newPage('/contratar?kind=establishment&plan_id=21&utm_source=campanha')
    try{
-    assert.ok((await page.title()).includes('Solicitar planos'))
+    assert.ok((await page.title()).includes('Solicitar proposta'))
     await complete(page)
     await page.getByRole('button',{name:'Enviar pedido para análise'}).click()
     await page.getByRole('heading',{name:'Solicitação recebida pela API!'}).waitFor()
@@ -338,7 +338,7 @@ test('jornada pública de aquisição end-to-end: três públicos, catálogo, co
        disputed_at:'2026-10-28 13:00:00',
        financial_resolution:'manual_financial_review_required'}}}
     await page.getByRole('button',{name:'Consultar status'}).click()
-    await page.getByText(/assinatura foi suspensa após contestação/i).waitFor()
+    await page.getByText(/Assinatura temporariamente suspensa/i).waitFor()
    }finally{await page.close()}
   })
   await t.test('anunciante: seleciona apenas oferta verificada, sem assinatura',async()=>{

@@ -247,7 +247,7 @@ test('onboarding and publication monitoring never equate operational state to pl
 
 test('upload binary gateway is fixed and bounded',()=>{
   assert.ok(server.includes("app.post('/api/portal/studio-upload'"))
-  assert.ok(server.includes("express.raw({type: ['image/jpeg','image/png','video/mp4'], limit: '24mb'})"))
+  assert.ok(server.includes("express.raw({type: ['image/jpeg','image/png','video/mp4','video/quicktime','video/webm','video/x-m4v'], limit: '64mb'})"))
   assert.ok(server.includes('Buffer.isBuffer(req.body)'))
   assert.ok(server.includes("new URL('client/indoor/studio/media/upload',base)"))
   assert.ok(server.includes('Authorization:bearer'))
@@ -257,7 +257,8 @@ test('upload UI transmits only MIME bytes and display name',()=>{
   assert.ok(studio.includes("fetch('/api/portal/studio-upload'"))
   assert.ok(studio.includes('body:file'))
   assert.ok(studio.includes("'X-Studio-Name':encodeURIComponent(title)"))
-  assert.ok(studio.includes('file.size>24*1024*1024'))
+  assert.ok(studio.includes("const accepted=['image/jpeg','image/png','video/mp4','video/quicktime','video/webm','video/x-m4v']"))
+  assert.ok(studio.includes('file.size>limit*1024*1024'))
   assert.ok(!studio.includes('localStorage.setItem'))
 })
 test('visual Story API validates numeric IDs and explicit fields',()=>{

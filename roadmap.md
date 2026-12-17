@@ -517,7 +517,7 @@ Esta política prevalece, para **dimensionamento de sprint e apuração do avan�
 **Critérios — 15/18 implementados em código (83,3%), 3 gates pendentes:**
 - [x] Upload exclusivo `auth:client`, cliente obtido pelo guard, concessão explícita de agência e assinatura/plano vigente revalidados pelo serviço comum.
 - [x] Gateway Express binário com caminho fixo, TLS, método, JWT, cabeçalho de nome codificado e limite de memória por chamada.
-- [x] Restringir arquivo a JPG/PNG <=12 MiB ou MP4 <=24 MiB, tipo real via finfo, sem aceitar MIME forjado ou caminhos arbitrários.
+- [x] Restringir arquivo a JPG/PNG <=12 MiB ou MP4/MOV/WebM <=64 MiB, tipo real via inspeção, sem aceitar MIME forjado ou caminhos arbitrários.
 - [x] Validar imagens por estrutura e dimensões, impedindo arquivos inválidos e resoluções excessivas.
 - [x] Validar MP4 via contêiner `ftyp` + ffprobe obrigatório, H.264/AAC, duração máxima 10 minutos e dimensão até 4K; sem ffprobe, recusar.
 - [x] Reutilizar disco privado Laravel `local`, caminho isolado por cliente+UUID, sem URL pública nem acesso à chave de armazenamento no payload de resposta.

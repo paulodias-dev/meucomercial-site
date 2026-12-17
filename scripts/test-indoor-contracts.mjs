@@ -23,7 +23,7 @@ test('BFF não envia cookies/JWT Master, não segue redirecionamentos nem abre p
  assert.ok(server.includes("app.post('/api/indoor-contract-requests'"))
  assert.ok(server.includes("app.get('/api/indoor-contract-requests/:reference'"))
  assert.ok(server.includes("app.post('/api/indoor-contract-requests/:reference/cancel'"))
- assert.ok(server.includes("'site/indoor/contract-requests/'"))
+ assert.ok(server.includes("const target='site/indoor/contract-requests'+"))
  assert.ok(server.includes("redirect:'error'"))
  assert.ok(server.includes("credentials:'omit'")===false||server.includes("Content-Type"))
 })

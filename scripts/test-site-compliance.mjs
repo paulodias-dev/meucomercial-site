@@ -17,7 +17,7 @@ test('lead consent is explicit, optional until form submit and never treated as 
  assert.ok(files.lead.includes('Autorizo o uso de nome, empresa, e-mail e WhatsApp'))
  assert.ok(files.lead.includes('O envio não cria contrato, cobrança ou veiculação'))
  assert.ok(files.lead.includes('checked={privacyConsent}'))
- assert.ok(files.lead.includes('disabled={formSubmitting || !privacyConsent}'))
+ assert.ok(files.lead.includes('disabled={formSubmitting || !privacyConsent ||'))
  assert.ok(files.app.includes('consent: privacyConsent'))
  assert.ok(files.app.includes('received !== true'))
  assert.ok(files.app.includes('idempotency_key: submissionKey.current'))

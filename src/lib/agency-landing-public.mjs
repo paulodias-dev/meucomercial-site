@@ -21,8 +21,9 @@ export function publicPagePayload(raw,agency,slug){
   return value;
  };
  const color=key=>{
-  const value=string(key,7,true);
-  if(!/^#[a-f0-9]{6}$/i.test(value))throw Error('Cor pública inválida.');
+  const value=row[key];
+  if(typeof value!=='string'||value.length!==7||!/^#[a-f0-9]{6}$/i.test(value))
+   throw Error('Cor pública inválida.');
   return value;
  };
  const cta=string('cta_url',500,true);
